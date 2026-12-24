@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Card Studio</title>
+  <meta name="description" content="Make and download a quote card in your browser. No account, no upload.">
+  <link rel="stylesheet" href="assets/quote.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true">◧</span>
+        Quote Card Studio
+      </a>
+      <nav class="links" aria-label="Tools">
+        <a href="index.html">URL Lens</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+    </header>
+
+    <h1>Make a quote card</h1>
+    <p class="lede">Type a quote, choose a look, and download a square PNG. Everything stays in your browser.</p>
+
+    <div class="layout">
+      <section class="editor" aria-label="Card settings">
+        <label class="field">
+          <span>Quote</span>
+          <textarea id="quote" rows="4">No one can make you feel inferior without your consent.</textarea>
+        </label>
+
+        <label class="field">
+          <span>Author</span>
+          <input id="author" type="text" placeholder="e.g. Eleanor Roosevelt" value="Eleanor Roosevelt">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Background</span>
+            <input id="background" type="color" value="#0f172a">
+          </label>
+          <label class="field">
+            <span>Text</span>
+            <input id="text-color" type="color" value="#f8fafc">
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="font">Font</label>
+          <select id="font">
+            <option value="sans">Sans / system</option>
+            <option value="serif">Serif</option>
+            <option value="mono">Monospace</option>
+            <option value="rounded">Rounded</option>
+            <option value="display">Display serif</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="size">Font size <output id="size-value">64px</output></label>
+          <input id="size" type="range" min="24" max="96" value="64">
+        </div>
+
+        <div class="field">
+          <span>Presets</span>
+          <div id="presets" class="presets"></div>
+        </div>
+
+        <p id="contrast-note" class="contrast-note ok"></p>
+      </section>
+
+      <section class="preview" aria-label="Preview">
+        <canvas id="preview" width="1200" height="1200"></canvas>
+        <div class="actions">
+          <button id="download" class="btn primary" type="button">Download PNG</button>
+          <button id="surprise" class="btn secondary" type="button">Surprise me</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Designed for YouTube thumbnails, posts, and sharing. Nothing is uploaded or stored.
+    </footer>
+  </main>
+
+  <script src="assets/quote-core.js"></script>
+  <script src="assets/quote.js"></script>
+</body>
+</html>

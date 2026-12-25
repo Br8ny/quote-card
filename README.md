@@ -1,9 +1,11 @@
 # Quote Card Studio
 
+**Live demo:** [br8ny.github.io/quote-card](https://br8ny.github.io/quote-card/)
+
 A small tool for making square quote cards and downloading them as PNGs.
 It runs entirely in the browser: your text and colors never leave your device.
 
-Open `index.html` to try it, or serve the folder with any static server:
+Open the live link to try it, or run the local folder with any static server:
 
 ```sh
 python3 -m http.server 8000

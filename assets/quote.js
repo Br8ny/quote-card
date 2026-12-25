@@ -54,6 +54,32 @@
   const surprise = document.getElementById('surprise');
   const download = document.getElementById('download');
   const contrastNote = document.getElementById('contrast-note');
+  const themeToggle = document.getElementById('theme-toggle');
+  const THEME_KEY = 'quote-card-theme';
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    themeToggle.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+  }
+
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+  } catch (error) {
+    applyTheme('light');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (error) {}
+  });
 
   const FONTS = {
     sans: { label: 'Sans / system', css: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },

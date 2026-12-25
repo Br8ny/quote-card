@@ -10,6 +10,26 @@
   --ok-soft: rgba(21, 128, 61, 0.1);
   --warn: #b45309;
   --warn-soft: rgba(180, 83, 9, 0.12);
+  --input-bg: #ffffff;
+  --details-bg: #ffffff;
+  --shadow-color: rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0f14;
+  --panel: #161a22;
+  --line: #2a3040;
+  --text: #eef1f7;
+  --muted: #9aa3b5;
+  --accent: #ff6b6b;
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --input-bg: #0f131a;
+  --details-bg: #161a22;
+  --shadow-color: rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -35,6 +55,13 @@ body {
   gap: 12px;
   align-items: center;
   justify-content: space-between;
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
 }
 
 .brand {
@@ -72,6 +99,22 @@ body {
 .links a:hover {
   color: var(--text);
   text-decoration: underline;
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--text);
 }
 
 h1 {
@@ -134,7 +177,7 @@ details {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 10px 14px;
-  background: #fff;
+  background: var(--details-bg);
 }
 
 details[open] {
@@ -207,7 +250,7 @@ select {
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--input-bg);
   color: var(--text);
   font: inherit;
   text-transform: none;
@@ -230,7 +273,7 @@ input[type="color"] {
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--input-bg);
 }
 
 input[type="range"] {
@@ -332,7 +375,7 @@ canvas {
   width: 100%;
   height: auto;
   border-radius: 14px;
-  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 18px 50px var(--shadow-color);
 }
 
 .actions {
@@ -361,7 +404,7 @@ canvas {
 }
 
 .btn.secondary {
-  background: #fff;
+  background: var(--input-bg);
   border-color: var(--line);
   color: var(--text);
 }
@@ -391,6 +434,35 @@ footer {
   }
 
   .preview {
-    position: static;
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 0 14px 14px;
+    padding: 10px 10px 12px;
+    box-shadow: 0 8px 24px var(--shadow-color);
+  }
+
+  .preview canvas {
+    width: min(100%, 42vh);
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .preview .actions {
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .preview .actions .btn {
+    padding: 9px 14px;
+  }
+
+  .editor {
+    position: relative;
+    z-index: 1;
   }
 }

@@ -22,6 +22,7 @@ Then open `http://localhost:8000`.
 - Padding, vertical position, and a text shadow with color, blur, and offsets
 - Contrast-ratio hint, including a warning for low contrast
 - Templates (Midnight, Sunset, Mint, Lavender, Cream, Rose) and a “Surprise me” button
+- Light/dark theme toggle, remembered in the browser; on narrow screens the preview stays pinned while the controls scroll
 - Export at 1080, 1200, or 2000 px as PNG, JPEG, or WebP with a quality slider
 - Download filename derived from the quote
 

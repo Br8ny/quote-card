@@ -10,8 +10,9 @@
       .replace(/^-+|-+$/g, '') || 'quote-card';
   }
 
-  function buildFilename(quote, author) {
-    return slugify(quote || author) + '.png';
+  function buildFilename(quote, author, extension) {
+    const ext = String(extension || 'png').replace(/^\./, '').toLowerCase() || 'png';
+    return slugify(quote || author) + '.' + ext;
   }
 
   function wrapText(text, maxWidth, measure) {

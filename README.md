@@ -15,13 +15,21 @@ Then open `http://localhost:8000`.
 
 ## Features
 
-- Editable quote and author
-- Six preset color pairs, plus custom background and text colors
-- Five font stacks and a font-size slider
-- Automatic wrapping and font-size adjustment so long quotes stay on one card
-- Contrast ratio hint
-- 1200x1200 PNG export with a filename derived from the quote
-- “Surprise me” to randomize a preset and size
+- Editable quote, author, and a footer/credit line (multi-line quotes supported)
+- Font upload: add your own `.ttf`, `.otf`, `.woff`, or `.woff2` files; fonts are loaded locally with the Font Face API
+- Font size, line height, letter spacing, alignment, bold/italic, and text transform
+- Solid, gradient, or uploaded background images (cover or contain)
+- Padding, vertical position, and a text shadow with color, blur, and offsets
+- Contrast-ratio hint, including a warning for low contrast
+- Templates (Midnight, Sunset, Mint, Lavender, Cream, Rose) and a “Surprise me” button
+- Export at 1080, 1200, or 2000 px as PNG, JPEG, or WebP with a quality slider
+- Download filename derived from the quote
+
+## Font upload
+
+Upload a font file in the **Typography** section. It is read into the page and
+used by the canvas; it is not sent to a server. Remove it from the list to
+bring back the built-in fonts.
 
 ## Tests
 
@@ -29,7 +37,7 @@ Then open `http://localhost:8000`.
 npm test
 ```
 
-The tests cover filename slugs, text wrapping, and contrast math in
+The tests cover filename slugs, export extensions, text wrapping, and contrast math in
 `assets/quote-core.js`.
 
 ## Files

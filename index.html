@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quote Card Studio</title>
-  <meta name="description" content="Make and download a quote card in your browser. No account, no upload.">
+  <meta name="description" content="Fully editable quote cards: fonts, uploads, gradients, images, layout, shadows, and PNG/JPEG/WebP export. Everything stays in your browser.">
   <link rel="stylesheet" href="assets/quote.css">
 </head>
 <body>
@@ -21,51 +21,169 @@
     </header>
 
     <h1>Make a quote card</h1>
-    <p class="lede">Type a quote, choose a look, and download a square PNG. Everything stays in your browser.</p>
+    <p class="lede">Fully edit the text, typography, colors, background, layout, and effects — then download a PNG, JPEG, or WebP. Everything stays in your browser.</p>
+
+    <div class="toolbar">
+      <label class="inline-field">
+        <span>Template</span>
+        <select id="template">
+          <option value="custom">Custom</option>
+          <option value="midnight">Midnight</option>
+          <option value="sunset">Sunset</option>
+          <option value="mint">Mint</option>
+          <option value="lavender">Lavender</option>
+          <option value="cream">Cream</option>
+          <option value="rose">Rose</option>
+        </select>
+      </label>
+      <button id="surprise" class="btn secondary" type="button">Surprise me</button>
+      <button id="reset" class="btn secondary" type="button">Reset</button>
+    </div>
 
     <div class="layout">
       <section class="editor" aria-label="Card settings">
-        <label class="field">
-          <span>Quote</span>
-          <textarea id="quote" rows="4">No one can make you feel inferior without your consent.</textarea>
-        </label>
-
-        <label class="field">
-          <span>Author</span>
-          <input id="author" type="text" placeholder="e.g. Eleanor Roosevelt" value="Eleanor Roosevelt">
-        </label>
-
-        <div class="field-row">
+        <details open>
+          <summary>Text</summary>
           <label class="field">
-            <span>Background</span>
-            <input id="background" type="color" value="#0f172a">
+            <span>Quote</span>
+            <textarea id="quote" rows="4">No one can make you feel inferior without your consent.</textarea>
           </label>
           <label class="field">
-            <span>Text</span>
-            <input id="text-color" type="color" value="#f8fafc">
+            <span>Author</span>
+            <input id="author" type="text" placeholder="e.g. Eleanor Roosevelt" value="Eleanor Roosevelt">
           </label>
-        </div>
+          <label class="field">
+            <span>Footer / credit</span>
+            <input id="footer" type="text" placeholder="e.g. @yourhandle">
+          </label>
+        </details>
 
-        <div class="field">
-          <label for="font">Font</label>
-          <select id="font">
-            <option value="sans">Sans / system</option>
-            <option value="serif">Serif</option>
-            <option value="mono">Monospace</option>
-            <option value="rounded">Rounded</option>
-            <option value="display">Display serif</option>
-          </select>
-        </div>
+        <details open>
+          <summary>Typography</summary>
+          <div class="field">
+            <label for="font">Font</label>
+            <select id="font"></select>
+          </div>
+          <div class="field">
+            <span>Upload font (.ttf, .otf, .woff, .woff2)</span>
+            <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" multiple>
+            <div id="font-list" class="font-list"></div>
+          </div>
+          <label class="field range-field">
+            <span>Font size <output id="size-value">64px</output></span>
+            <input id="size" type="range" min="18" max="120" value="64">
+          </label>
+          <label class="field range-field">
+            <span>Line height <output id="line-height-value">1.20</output></span>
+            <input id="line-height" type="range" min="0.9" max="1.8" step="0.05" value="1.2">
+          </label>
+          <label class="field range-field">
+            <span>Letter spacing <output id="letter-spacing-value">0px</output></span>
+            <input id="letter-spacing" type="range" min="-2" max="20" step="1" value="0">
+          </label>
+          <div class="field">
+            <label for="align">Alignment</label>
+            <select id="align">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+          <div class="check-row">
+            <label class="check"><input id="bold" type="checkbox"> Bold</label>
+            <label class="check"><input id="italic" type="checkbox"> Italic</label>
+          </div>
+          <div class="field">
+            <label for="transform">Text transform</label>
+            <select id="transform">
+              <option value="none">None</option>
+              <option value="uppercase">Uppercase</option>
+              <option value="lowercase">Lowercase</option>
+              <option value="capitalize">Capitalize</option>
+            </select>
+          </div>
+        </details>
 
-        <div class="field">
-          <label for="size">Font size <output id="size-value">64px</output></label>
-          <input id="size" type="range" min="24" max="96" value="64">
-        </div>
+        <details>
+          <summary>Colors &amp; background</summary>
+          <div class="field">
+            <label for="bg-mode">Background</label>
+            <select id="bg-mode">
+              <option value="solid">Solid color</option>
+              <option value="gradient">Gradient</option>
+              <option value="image">Image</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Background color</span><input id="bg-color" type="color" value="#0f172a"></label>
+            <label class="field"><span>Second color</span><input id="bg-color2" type="color" value="#1e293b"></label>
+          </div>
+          <label class="field range-field">
+            <span>Gradient angle <output id="bg-angle-value">135deg</output></span>
+            <input id="bg-angle" type="range" min="0" max="360" value="135">
+          </label>
+          <label class="field"><span>Text color</span><input id="text-color" type="color" value="#f8fafc"></label>
+          <div class="field">
+            <span>Background image</span>
+            <input id="bg-image" type="file" accept="image/*">
+            <select id="bg-fit">
+              <option value="cover">Cover (fill)</option>
+              <option value="contain">Contain (fit)</option>
+            </select>
+            <button id="bg-clear" class="btn secondary small" type="button">Remove image</button>
+          </div>
+        </details>
 
-        <div class="field">
-          <span>Presets</span>
-          <div id="presets" class="presets"></div>
-        </div>
+        <details>
+          <summary>Layout &amp; effects</summary>
+          <label class="field range-field">
+            <span>Padding <output id="padding-value">130px</output></span>
+            <input id="padding" type="range" min="40" max="200" step="5" value="130">
+          </label>
+          <div class="field">
+            <label for="position">Vertical position</label>
+            <select id="position">
+              <option value="top">Top</option>
+              <option value="center">Center</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </div>
+          <label class="check"><input id="shadow-enabled" type="checkbox"> Text shadow</label>
+          <div class="field-row">
+            <label class="field"><span>Shadow color</span><input id="shadow-color" type="color" value="#000000"></label>
+            <label class="field range-field"><span>Blur <output id="shadow-blur-value">24px</output></span><input id="shadow-blur" type="range" min="0" max="40" value="24"></label>
+          </div>
+          <div class="field-row">
+            <label class="field range-field"><span>Offset X <output id="shadow-x-value">0px</output></span><input id="shadow-x" type="range" min="-20" max="20" value="0"></label>
+            <label class="field range-field"><span>Offset Y <output id="shadow-y-value">0px</output></span><input id="shadow-y" type="range" min="-20" max="20" value="0"></label>
+          </div>
+        </details>
+
+        <details>
+          <summary>Export</summary>
+          <div class="field-row">
+            <div class="field">
+              <label for="export-size">Export size</label>
+              <select id="export-size">
+                <option value="1080">1080 × 1080</option>
+                <option value="1200" selected>1200 × 1200</option>
+                <option value="2000">2000 × 2000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="export-format">Format</label>
+              <select id="export-format">
+                <option value="image/png" selected>PNG</option>
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <label class="field range-field">
+            <span>Quality <output id="quality-value">90%</output></span>
+            <input id="quality" type="range" min="10" max="100" value="90" disabled>
+          </label>
+        </details>
 
         <p id="contrast-note" class="contrast-note ok"></p>
       </section>
@@ -74,13 +192,12 @@
         <canvas id="preview" width="1200" height="1200"></canvas>
         <div class="actions">
           <button id="download" class="btn primary" type="button">Download PNG</button>
-          <button id="surprise" class="btn secondary" type="button">Surprise me</button>
         </div>
       </section>
     </div>
 
     <footer>
-      Designed for YouTube thumbnails, posts, and sharing. Nothing is uploaded or stored.
+      Designed for YouTube thumbnails, posts, and sharing. Files are processed locally; nothing is uploaded.
     </footer>
   </main>
 

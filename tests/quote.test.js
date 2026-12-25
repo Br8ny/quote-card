@@ -14,6 +14,12 @@ test('buildFilename uses the quote text', () => {
   assert.equal(core.buildFilename('', ''), 'quote-card.png');
 });
 
+test('buildFilename supports export extensions', () => {
+  assert.equal(core.buildFilename('Hello', 'Me', 'jpg'), 'hello.jpg');
+  assert.equal(core.buildFilename('Hello', 'Me', '.webp'), 'hello.webp');
+  assert.equal(core.buildFilename('Hello', 'Me', 'PNG'), 'hello.png');
+});
+
 test('wrapText wraps by measured width', () => {
   const measure = (text) => text.length;
   assert.deepEqual(core.wrapText('the quick brown fox', 10, measure), ['the quick', 'brown fox']);
